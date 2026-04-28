@@ -790,8 +790,10 @@ INT_PTR CALLBACK HistoryDlgProc(HWND hDlg, UINT message, WPARAM wParam, LPARAM l
             {
                 const auto& record = history[i];
                 wchar_t itemText[512];
-                swprintf_s(itemText, _countof(itemText), L"%s (第%d页)",
-                    record.fileName.c_str(), record.pageNumber + 1);
+                wcscpy_s(itemText, _countof(itemText), record.fileName.c_str());
+                wchar_t pageInfo[64];
+                swprintf_s(pageInfo, _countof(pageInfo), L" (Page %d)", record.pageNumber + 1);
+                wcscat_s(itemText, _countof(itemText), pageInfo);
                 SendMessageW(hList, LB_ADDSTRING, 0, (LPARAM)itemText);
                 SendMessageW(hList, LB_SETITEMDATA, (WPARAM)i, (LPARAM)i);
             }
@@ -830,13 +832,13 @@ INT_PTR CALLBACK HistoryDlgProc(HWND hDlg, UINT message, WPARAM wParam, LPARAM l
                 }
                 else
                 {
-                    MessageBoxW(hDlg, L"请选择一个历史记录", L"提示", MB_OK | MB_ICONINFORMATION);
+                    MessageBoxW(hDlg, L"Please select a history record", L"Information", MB_OK | MB_ICONINFORMATION);
                 }
             }
             return (INT_PTR)TRUE;
 
         case IDYES:
-            if (MessageBoxW(hDlg, L"确定要清除所有阅读历史吗？", L"确认", MB_YESNO | MB_ICONQUESTION) == IDYES)
+            if (MessageBoxW(hDlg, L"Are you sure you want to clear all history?", L"Confirm", MB_YESNO | MB_ICONQUESTION) == IDYES)
             {
                 g_novelReader.ClearHistory();
                 EndDialog(hDlg, IDCANCEL);

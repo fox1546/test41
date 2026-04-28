@@ -151,15 +151,15 @@ void UpdateWindowTitle()
     wchar_t title[512];
     if (g_novelReader.IsFileOpen())
     {
-        StringCchPrintfW(title, _countof(title),
-            L"%s - 小说阅读器 (第%d页/%d页)",
+        swprintf_s(title, _countof(title),
+            L"%s - Novel Reader (Page %d/%d)",
             g_novelReader.GetFileName().c_str(),
             g_novelReader.GetCurrentPage(),
             g_novelReader.GetTotalPages());
     }
     else
     {
-        StringCchCopyW(title, _countof(title), L"小说阅读器");
+        wcscpy_s(title, _countof(title), L"Novel Reader");
     }
 
     SetWindowTextW(g_hMainWnd, title);
@@ -319,10 +319,10 @@ void DrawPageContent(HDC hdc, const RECT& rcClient)
 
         HFONT hFont = CreateFontW(24, 0, 0, 0, FW_NORMAL, FALSE, FALSE, FALSE,
             DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS,
-            CLEARTYPE_QUALITY, DEFAULT_PITCH | FF_DONTCARE, L"微软雅黑");
+            CLEARTYPE_QUALITY, DEFAULT_PITCH | FF_DONTCARE, L"Microsoft YaHei");
         HFONT hOldFont = (HFONT)SelectObject(hdc, hFont);
 
-        const wchar_t* text = L"请通过 目录->打开 选择一个txt文件";
+        const wchar_t* text = L"Please open a txt file via Menu -> Open";
         SIZE textSize;
         GetTextExtentPoint32W(hdc, text, (int)wcslen(text), &textSize);
 
@@ -344,7 +344,7 @@ void DrawPageContent(HDC hdc, const RECT& rcClient)
     lf.lfClipPrecision = CLIP_DEFAULT_PRECIS;
     lf.lfQuality = CLEARTYPE_QUALITY;
     lf.lfPitchAndFamily = DEFAULT_PITCH | FF_DONTCARE;
-    StringCchCopyW(lf.lfFaceName, _countof(lf.lfFaceName), settings.fontName.c_str());
+    wcscpy_s(lf.lfFaceName, _countof(lf.lfFaceName), settings.fontName.c_str());
 
     HFONT hFont = CreateFontIndirectW(&lf);
     HFONT hOldFont = (HFONT)SelectObject(hdc, hFont);
@@ -380,8 +380,8 @@ void DrawPageContent(HDC hdc, const RECT& rcClient)
     LineTo(hdc, rcClient.right, rcStatus.top);
 
     wchar_t statusText[256];
-    StringCchPrintfW(statusText, _countof(statusText),
-        L"第 %d 页 / 共 %d 页    文件: %s",
+    swprintf_s(statusText, _countof(statusText),
+        L"Page %d / %d    File: %s",
         g_novelReader.GetCurrentPage(),
         g_novelReader.GetTotalPages(),
         g_novelReader.GetFileName().c_str());
@@ -391,7 +391,7 @@ void DrawPageContent(HDC hdc, const RECT& rcClient)
 
     HFONT hStatusFont = CreateFontW(14, 0, 0, 0, FW_NORMAL, FALSE, FALSE, FALSE,
         DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS,
-        CLEARTYPE_QUALITY, DEFAULT_PITCH | FF_DONTCARE, L"微软雅黑");
+        CLEARTYPE_QUALITY, DEFAULT_PITCH | FF_DONTCARE, L"Microsoft YaHei");
     hOldFont = (HFONT)SelectObject(hdc, hStatusFont);
 
     TextOutW(hdc, 10 + tocWidth, rcStatus.top + 10, statusText, (int)wcslen(statusText));
@@ -409,7 +409,7 @@ void OpenNovelFile()
     ofn.hwndOwner = g_hMainWnd;
     ofn.lpstrFile = szFile;
     ofn.nMaxFile = MAX_PATH;
-    ofn.lpstrFilter = L"文本文件 (*.txt)\0*.txt\0所有文件 (*.*)\0*.*\0";
+    ofn.lpstrFilter = L"Text Files (*.txt)\0*.txt\0All Files (*.*)\0*.*\0";
     ofn.nFilterIndex = 1;
     ofn.Flags = OFN_PATHMUSTEXIST | OFN_FILEMUSTEXIST | OFN_HIDEREADONLY;
 
@@ -437,7 +437,7 @@ void OpenNovelFile()
         }
         else
         {
-            MessageBoxW(g_hMainWnd, L"无法打开文件，请确保文件是有效的文本文件。", L"错误", MB_OK | MB_ICONERROR);
+            MessageBoxW(g_hMainWnd, L"Cannot open file. Please ensure it is a valid text file.", L"Error", MB_OK | MB_ICONERROR);
         }
     }
 }
@@ -470,7 +470,7 @@ void ShowHistoryDialog()
 
     if (history.empty())
     {
-        MessageBoxW(g_hMainWnd, L"没有阅读历史记录。", L"提示", MB_OK | MB_ICONINFORMATION);
+        MessageBoxW(g_hMainWnd, L"No reading history.", L"Information", MB_OK | MB_ICONINFORMATION);
         return;
     }
 
@@ -503,7 +503,7 @@ void ShowHistoryDialog()
         }
         else
         {
-            MessageBoxW(g_hMainWnd, L"无法打开该文件，文件可能已被移动或删除。", L"错误", MB_OK | MB_ICONERROR);
+            MessageBoxW(g_hMainWnd, L"Cannot open file. The file may have been moved or deleted.", L"Error", MB_OK | MB_ICONERROR);
         }
     }
 }
