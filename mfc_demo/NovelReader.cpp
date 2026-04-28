@@ -227,13 +227,13 @@ void NovelReader::SaveHistory()
         for (size_t i = 0; i < m_history.size(); i++)
         {
             wchar_t valueName[64];
-            StringCchPrintfW(valueName, _countof(valueName), L"Path%zu", i);
+            swprintf_s(valueName, _countof(valueName), L"Path%Iu", i);
             RegSetValueExW(hKey, valueName, 0, REG_SZ, (const BYTE*)m_history[i].filePath.c_str(), (DWORD)((m_history[i].filePath.size() + 1) * sizeof(wchar_t)));
 
-            StringCchPrintfW(valueName, _countof(valueName), L"Name%zu", i);
+            swprintf_s(valueName, _countof(valueName), L"Name%Iu", i);
             RegSetValueExW(hKey, valueName, 0, REG_SZ, (const BYTE*)m_history[i].fileName.c_str(), (DWORD)((m_history[i].fileName.size() + 1) * sizeof(wchar_t)));
 
-            StringCchPrintfW(valueName, _countof(valueName), L"Page%zu", i);
+            swprintf_s(valueName, _countof(valueName), L"Page%Iu", i);
             DWORD page = (DWORD)m_history[i].pageNumber;
             RegSetValueExW(hKey, valueName, 0, REG_DWORD, (const BYTE*)&page, sizeof(page));
         }
@@ -258,7 +258,7 @@ void NovelReader::LoadHistory()
                 HistoryRecord record;
                 wchar_t valueName[64];
 
-                StringCchPrintfW(valueName, _countof(valueName), L"Path%u", i);
+                swprintf_s(valueName, _countof(valueName), L"Path%u", i);
                 size = 0;
                 if (RegQueryValueExW(hKey, valueName, nullptr, nullptr, nullptr, &size) == ERROR_SUCCESS && size > 0)
                 {
@@ -269,7 +269,7 @@ void NovelReader::LoadHistory()
                     }
                 }
 
-                StringCchPrintfW(valueName, _countof(valueName), L"Name%u", i);
+                swprintf_s(valueName, _countof(valueName), L"Name%u", i);
                 size = 0;
                 if (RegQueryValueExW(hKey, valueName, nullptr, nullptr, nullptr, &size) == ERROR_SUCCESS && size > 0)
                 {
@@ -280,7 +280,7 @@ void NovelReader::LoadHistory()
                     }
                 }
 
-                StringCchPrintfW(valueName, _countof(valueName), L"Page%u", i);
+                swprintf_s(valueName, _countof(valueName), L"Page%u", i);
                 DWORD page = 0;
                 size = sizeof(page);
                 if (RegQueryValueExW(hKey, valueName, nullptr, nullptr, (BYTE*)&page, &size) == ERROR_SUCCESS)
@@ -611,7 +611,7 @@ void NovelReader::CreateFont()
     lf.lfClipPrecision = CLIP_DEFAULT_PRECIS;
     lf.lfQuality = CLEARTYPE_QUALITY;
     lf.lfPitchAndFamily = DEFAULT_PITCH | FF_DONTCARE;
-    StringCchCopyW(lf.lfFaceName, _countof(lf.lfFaceName), m_settings.fontName.c_str());
+    wcscpy_s(lf.lfFaceName, _countof(lf.lfFaceName), m_settings.fontName.c_str());
 
     m_hFont = CreateFontIndirectW(&lf);
 }
@@ -643,13 +643,13 @@ INT_PTR CALLBACK SettingsDlgProc(HWND hDlg, UINT message, WPARAM wParam, LPARAM 
             }
 
             wchar_t buffer[64];
-            StringCchPrintfW(buffer, _countof(buffer), L"%d", pSettings->pageWidth);
+            swprintf_s(buffer, _countof(buffer), L"%d", pSettings->pageWidth);
             SetDlgItemTextW(hDlg, IDC_PAGE_WIDTH, buffer);
 
-            StringCchPrintfW(buffer, _countof(buffer), L"%d", pSettings->pageHeight);
+            swprintf_s(buffer, _countof(buffer), L"%d", pSettings->pageHeight);
             SetDlgItemTextW(hDlg, IDC_PAGE_HEIGHT, buffer);
 
-            StringCchPrintfW(buffer, _countof(buffer), L"%d", pSettings->fontSize);
+            swprintf_s(buffer, _countof(buffer), L"%d", pSettings->fontSize);
             SetDlgItemTextW(hDlg, IDC_FONT_SIZE, buffer);
 
             HWND hFontCombo = GetDlgItem(hDlg, IDC_FONT_NAME);
@@ -668,13 +668,13 @@ INT_PTR CALLBACK SettingsDlgProc(HWND hDlg, UINT message, WPARAM wParam, LPARAM 
 
             SendMessageW(hFontCombo, CB_SELECTSTRING, -1, (LPARAM)pSettings->fontName.c_str());
 
-            StringCchPrintfW(buffer, _countof(buffer), L"RGB(%d,%d,%d)",
+            swprintf_s(buffer, _countof(buffer), L"RGB(%d,%d,%d)",
                 GetRValue(pSettings->textColor),
                 GetGValue(pSettings->textColor),
                 GetBValue(pSettings->textColor));
             SetDlgItemTextW(hDlg, IDC_TEXT_COLOR, buffer);
 
-            StringCchPrintfW(buffer, _countof(buffer), L"RGB(%d,%d,%d)",
+            swprintf_s(buffer, _countof(buffer), L"RGB(%d,%d,%d)",
                 GetRValue(pSettings->bgColor),
                 GetGValue(pSettings->bgColor),
                 GetBValue(pSettings->bgColor));
@@ -698,7 +698,7 @@ INT_PTR CALLBACK SettingsDlgProc(HWND hDlg, UINT message, WPARAM wParam, LPARAM 
                 {
                     pSettings->textColor = cc.rgbResult;
                     wchar_t buffer[64];
-                    StringCchPrintfW(buffer, _countof(buffer), L"RGB(%d,%d,%d)",
+                    swprintf_s(buffer, _countof(buffer), L"RGB(%d,%d,%d)",
                         GetRValue(cc.rgbResult),
                         GetGValue(cc.rgbResult),
                         GetBValue(cc.rgbResult));
@@ -720,7 +720,7 @@ INT_PTR CALLBACK SettingsDlgProc(HWND hDlg, UINT message, WPARAM wParam, LPARAM 
                 {
                     pSettings->bgColor = cc.rgbResult;
                     wchar_t buffer[64];
-                    StringCchPrintfW(buffer, _countof(buffer), L"RGB(%d,%d,%d)",
+                    swprintf_s(buffer, _countof(buffer), L"RGB(%d,%d,%d)",
                         GetRValue(cc.rgbResult),
                         GetGValue(cc.rgbResult),
                         GetBValue(cc.rgbResult));
@@ -770,34 +770,33 @@ INT_PTR CALLBACK SettingsDlgProc(HWND hDlg, UINT message, WPARAM wParam, LPARAM 
 
 INT_PTR CALLBACK HistoryDlgProc(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam)
 {
-    static std::vector<HistoryRecord>* pHistory = nullptr;
     static int* pSelectedIndex = nullptr;
 
     switch (message)
     {
     case WM_INITDIALOG:
         {
-            pHistory = (std::vector<HistoryRecord>*)((LPPROPSHEETHEADER)lParam)->lParam;
-            pSelectedIndex = (int*)((LPPROPSHEETHEADER)lParam)->hInstance;
+            pSelectedIndex = (int*)lParam;
 
-            if (pHistory == nullptr || pSelectedIndex == nullptr)
+            if (pSelectedIndex == nullptr)
             {
                 EndDialog(hDlg, IDCANCEL);
                 return (INT_PTR)TRUE;
             }
 
+            const auto& history = g_novelReader.GetHistory();
             HWND hList = GetDlgItem(hDlg, IDC_HISTORY_LIST);
-            for (size_t i = 0; i < pHistory->size(); i++)
+            for (size_t i = 0; i < history.size(); i++)
             {
-                const auto& record = (*pHistory)[i];
+                const auto& record = history[i];
                 wchar_t itemText[512];
-                StringCchPrintfW(itemText, _countof(itemText), L"%s (第%d页)",
+                swprintf_s(itemText, _countof(itemText), L"%s (第%d页)",
                     record.fileName.c_str(), record.pageNumber + 1);
                 SendMessageW(hList, LB_ADDSTRING, 0, (LPARAM)itemText);
                 SendMessageW(hList, LB_SETITEMDATA, (WPARAM)i, (LPARAM)i);
             }
 
-            if (pHistory->size() > 0)
+            if (history.size() > 0)
             {
                 SendMessageW(hList, LB_SETCURSEL, 0, 0);
             }

@@ -6,9 +6,11 @@
 #include "NovelReader.h"
 #include <commdlg.h>
 #include <strsafe.h>
+#include <commctrl.h>
+
+#pragma comment(lib, "comctl32.lib")
 
 #define MAX_LOADSTRING 100
-#define TOC_WIDTH 200
 
 HINSTANCE hInst;
 WCHAR szTitle[MAX_LOADSTRING];
@@ -37,7 +39,10 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
     UNREFERENCED_PARAMETER(hPrevInstance);
     UNREFERENCED_PARAMETER(lpCmdLine);
 
-    InitCommonControls();
+    INITCOMMONCONTROLSEX icex;
+    icex.dwSize = sizeof(INITCOMMONCONTROLSEX);
+    icex.dwICC = ICC_STANDARD_CLASSES | ICC_LISTVIEW_CLASSES;
+    InitCommonControlsEx(&icex);
 
     g_novelReader.LoadSettings(L"NovelReader");
     g_novelReader.LoadHistory();
@@ -468,11 +473,6 @@ void ShowHistoryDialog()
         MessageBoxW(g_hMainWnd, L"没有阅读历史记录。", L"提示", MB_OK | MB_ICONINFORMATION);
         return;
     }
-
-    PROPSHEETHEADERW psh = {0};
-    psh.dwSize = sizeof(psh);
-    psh.hInstance = (HINSTANCE)&history;
-    psh.lParam = (LPARAM)&history;
 
     int selectedIndex = -1;
 

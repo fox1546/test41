@@ -1,9 +1,15 @@
 #pragma once
 
 #include "framework.h"
+#include "resource.h"
+#include <commdlg.h>
+#include <strsafe.h>
 #include <string>
 #include <vector>
 #include <regex>
+
+#define TOC_WIDTH 200
+extern const wchar_t TOC_WINDOW_CLASS[];
 
 struct ReaderSettings
 {
